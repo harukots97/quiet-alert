@@ -1,0 +1,145 @@
+/* ============================================================
+   PATHÉ — Colors & Type tokens
+   Reconstructed from the Pathé app (NL) screenshots + Figma file.
+   The app runs in a permanent dark theme: pure-black canvas,
+   layered near-black surfaces, a single amber brand accent,
+   and a red "NEW" signal. Body copy is the iOS system font;
+   headings are a heavy grotesque.
+   ============================================================ */
+
+/* ---- Display font ----------------------------------------
+   The real app uses a custom heavy grotesque for headings/
+   numerals. Archivo (700–900) is the closest free stand-in:
+   a grotesque with very heavy weights and tight, upright
+   letterforms. SUBSTITUTION — flag to user for the real face.
+   --------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap');
+
+/* Body copy in the app is San Francisco (iOS). The system
+   stack below renders true SF on Apple devices; Hanken
+   Grotesk is loaded as a neutral cross-platform fallback. */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ---------- Brand color ---------- */
+  --pathe-amber:        #FFB500;  /* rgb(255,181,0) — CTA, active nav, "At?" tag */
+  --pathe-amber-press:  #E0A000;  /* pressed / darker amber */
+  --pathe-red:          #E50914;  /* "NEW" badge, notification dot */
+
+  /* ---------- Canvas & surfaces (dark) ---------- */
+  --bg:            #000000;  /* page canvas — pure black */
+  --bg-frame:      #090A0C;  /* device/frame backdrop  rgb(9,10,12) */
+  --surface-1:     #151515;  /* recessed bar (ticket footer) rgb(21,21,21) */
+  --surface-2:     #1F1F1F;  /* primary card surface  rgb(31,31,31) */
+  --surface-3:     #212223;  /* button / chip fill  rgb(33,34,35) */
+  --surface-hover: #2B2C2D;  /* chip/button hover */
+  --scrim:         rgba(31,31,31,0.44); /* poster→card protection gradient top */
+
+  /* ---------- Lines ---------- */
+  --border:        #363636;  /* hairline divider / outline  rgb(54,54,54) */
+  --border-strong: #4A4A4A;  /* selected chip outline */
+
+  /* ---------- Text ---------- */
+  --fg1: #FFFFFF;            /* primary text */
+  --fg2: #C1C1C1;            /* secondary text  rgb(193,193,193) */
+  --fg3: #8A8A8A;            /* muted labels / placeholders */
+  --fg-on-amber: #000000;    /* text on amber CTA */
+  --fg-on-amber-soft: #1A1306;
+
+  /* ---------- Font families ---------- */
+  --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+               'Hanken Grotesk', 'Segoe UI', sans-serif;
+
+  /* ---------- Type scale (px) ----------
+     Built from the app: heavy display headings + system body. */
+  --t-hero:    32px;  /* movie title on ticket / detail hero */
+  --t-h1:      24px;  /* screen title "My Tickets (1)" */
+  --t-h2:      20px;  /* card title, row label */
+  --t-body:    16px;  /* button label, body copy */
+  --t-sm:      14px;  /* meta, captions */
+  --t-xs:      12px;  /* section eyebrows (uppercase) */
+
+  /* ---------- Weights ---------- */
+  --w-regular: 400;
+  --w-medium:  500;
+  --w-semibold:600;
+  --w-bold:    700;
+  --w-black:   900;
+
+  /* ---------- Radii ---------- */
+  --r-sm:  8px;    /* buttons, chips, small media */
+  --r-md:  12px;   /* tappable cards, sheets */
+  --r-lg:  16px;   /* large content cards / ticket */
+  --r-pill: 999px; /* fully-round (notification, toggles) */
+
+  /* ---------- Spacing (4pt base) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;   /* default screen gutter */
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* ---------- Elevation ----------
+     The app is mostly flat — depth comes from surface lightness,
+     not shadow. Sheets & floating CTAs get a soft lift. */
+  --shadow-sheet: 0 -8px 32px rgba(0,0,0,0.55);
+  --shadow-cta:   0 6px 20px rgba(255,181,0,0.18);
+}
+
+/* ============================================================
+   Semantic type helpers
+   ============================================================ */
+.pathe-hero {
+  font-family: var(--font-display);
+  font-weight: var(--w-black);
+  font-size: var(--t-hero);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--fg1);
+}
+.pathe-h1 {
+  font-family: var(--font-display);
+  font-weight: var(--w-bold);
+  font-size: var(--t-h1);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--fg1);
+}
+.pathe-h2 {
+  font-family: var(--font-display);
+  font-weight: var(--w-semibold);
+  font-size: var(--t-h2);
+  line-height: 1.15;
+  color: var(--fg1);
+}
+.pathe-eyebrow {
+  font-family: var(--font-body);
+  font-weight: var(--w-semibold);
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg3);
+}
+.pathe-body {
+  font-family: var(--font-body);
+  font-weight: var(--w-regular);
+  font-size: var(--t-body);
+  line-height: 1.4;
+  color: var(--fg1);
+}
+.pathe-meta {
+  font-family: var(--font-body);
+  font-weight: var(--w-regular);
+  font-size: var(--t-sm);
+  line-height: 1.35;
+  color: var(--fg2);
+}
+.pathe-btn-label {
+  font-family: var(--font-body);
+  font-weight: var(--w-bold);
+  font-size: var(--t-body);
+  letter-spacing: 0;
+}
